@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalhes do Animal</title>
+  <link rel="stylesheet" href="index.css">
+  <style>
+    /* ===== ESTILO EXTRA PARA O FORMULÁRIO ===== */
+    .contato-form {
+      margin-top: 30px;
+      background-color: #f3f0ff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      text-align: left;
+      max-width: 400px;
+    }
+
+    .contato-form label {
+      display: block;
+      font-weight: bold;
+      color: #3f51b5;
+      margin-bottom: 5px;
+    }
+
+    .contato-form input,
+    .contato-form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-family: "Poppins", sans-serif;
+      font-size: 0.95rem;
+    }
+
+    .contato-form button {
+      background-color: #5e35b1;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .contato-form button:hover {
+      background-color: #4527a0;
+    }
+
+    .btn-voltar {
+      display: inline-block;
+      margin-top: 20px;
+      background-color: transparent;
+      color: #5e35b1;
+      border: 2px solid #5e35b1;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn-voltar:hover {
+      background-color: #ede7f6;
+    }
+
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">
+      <img src="logo.png" alt="Logo Adote um Focinho">
+      <span>Adote um Focinho</span>
+    </div>
+    <ul class="menu">
+      <li><a href="index.html">home</a></li>
+      <li><a href="#quero-adotar">quero adotar</a></li>
+      <li><a href="#parcerias">parcerias</a></li>
+      <li><a href="#blog">blog</a></li>
+    </ul>
+    <a href="#doe-e-ajude" class="btn-destaque">DOE E AJUDE</a>
+  </nav>
+
+  <section class="animal-detalhe">
+    <div class="animal-foto">
+      <img id="fotoAnimal" src="" alt="Animal">
+    </div>
+
+    <div class="animal-info">
+      <h1 id="nomeAnimal"></h1>
+      <p><strong>Espécie:</strong> <span id="especie"></span></p>
+      <p><strong>Sexo:</strong> <span id="sexo"></span></p>
+      <p><strong>Idade:</strong> <span id="idade"></span></p>
+      <p><strong>História:</strong> <span id="historia"></span></p>
+
+      <button id="btnAdotar" class="btn-principal">Quero Adotar</button>
+      <a href="index.html" class="btn-voltar">← Voltar</a>
+
+      <!-- Formulário (aparece ao clicar em "Quero Adotar") -->
+      <div id="formAdocao" class="contato-form" style="display:none;">
+        <h3>Interessado em adotar <span id="nomeForm"></span>?</h3>
+        <label for="nome">Seu nome:</label>
+        <input type="text" id="nome" placeholder="Digite seu nome" required>
+
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" placeholder="exemplo@email.com" required>
+
+        <label for="mensagem">Mensagem:</label>
+        <textarea id="mensagem" rows="4" placeholder="Escreva uma mensagem..."></textarea>
+
+        <button type="button" onclick="enviarFormulario()">Enviar</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Captura o nome do animal pela URL
+    const params = new URLSearchParams(window.location.search);
+    const nome = params.get('nome');
+
+    // Dados dos animais
+    const animais = {
+      Thor: {
+        especie: "Cachorro",
+        sexo: "Macho",
+        idade: "3 anos",
+        historia: "Thor é um cão alegre e carinhoso que adora brincar e receber carinho. Está à espera de uma nova família!",
+        foto: "img4.avif"
+      },
+      Mel: {
+        especie: "Gato",
+        sexo: "Fêmea",
+        idade: "2 meses",
+        historia: "Mel é uma gatinha calma e amorosa que adora colo e ronronar. Ideal para quem busca companhia tranquila.",
+        foto: "img7.jpg"
+      },
+      Catatau: {
+        especie: "Cachorro",
+        sexo: "Macho",
+        idade: "2 anos",
+        historia: "Catatau é cheio de energia e muito amoroso. Vai te seguir pela casa com alegria e trazer diversão para o lar!",
+        foto: "img5.jpg"
+      },
+      Luna: {
+        especie: "Gato",
+        sexo: "Fêmea",
+        idade: "2 meses",
+        historia: "Luna é curiosa e tranquila, adora brincar com bolinhas e cochilar em lugares ensolarados.",
+        foto: "img8.jpg"
+      }
+    };
+
+    // Seleciona os elementos
+    const nomeAnimal = document.getElementById('nomeAnimal');
+    const especie = document.getElementById('especie');
+    const sexo = document.getElementById('sexo');
+    const idade = document.getElementById('idade');
+    const historia = document.getElementById('historia');
+    const fotoAnimal = document.getElementById('fotoAnimal');
+    const nomeForm = document.getElementById('nomeForm');
+
+    // Preenche os dados do pet
+    if (animais[nome]) {
+      const pet = animais[nome];
+      nomeAnimal.textContent = nome;
+      especie.textContent = pet.especie;
+      sexo.textContent = pet.sexo;
+      idade.textContent = pet.idade;
+      historia.textContent = pet.historia;
+      fotoAnimal.src = pet.foto;
+      nomeForm.textContent = nome;
+    } else {
+      nomeAnimal.textContent = "Animal não encontrado";
+      fotoAnimal.src = "logo.png";
+    }
+
+    // Mostra o formulário ao clicar em "Quero Adotar"
+    const btnAdotar = document.getElementById('btnAdotar');
+    const formAdocao = document.getElementById('formAdocao');
+
+    btnAdotar.addEventListener('click', () => {
+      formAdocao.style.display = 'block';
+      btnAdotar.style.display = 'none';
+    });
+
+    // Simula envio do formulário
+    function enviarFormulario() {
+      const nome = document.getElementById('nome').value;
+      const email = document.getElementById('email').value;
+      if (!nome || !email) {
+        alert("Por favor, preencha seu nome e e-mail!");
+        return;
+      }
+      alert("Mensagem enviada com sucesso! Em breve entraremos em contato 💌");
+      formAdocao.reset();
+    }
+  </script>
+
+</body>
+</html>

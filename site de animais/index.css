@@ -1,0 +1,260 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", Arial, sans-serif;
+  }
+  
+  body {
+    background-color: #f8f9fc;
+    color: #333;
+    padding-top: 90px;
+  }
+  
+  /* ===== NAVBAR ===== */
+  .navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 60px;
+    z-index: 1000;
+  }
+  
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    color: #3f51b5;
+  }
+  
+  .logo img {
+    height: 60px;
+  }
+  
+  .menu {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+  }
+  
+  .menu a {
+    text-decoration: none;
+    color: #555;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+  
+  .menu a:hover {
+    color: #3f51b5;
+  }
+  
+  .btn-destaque {
+    background-color: #3f51b5;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+  
+  .btn-destaque:hover {
+    background-color: #283593;
+  }
+  
+  /* ===== HERO ===== */
+  .hero {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: #e8f0fe;
+  }
+  
+  .hero h1 {
+    font-size: 2rem;
+    color: #3f51b5;
+    margin-bottom: 10px;
+  }
+  
+  .hero p {
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 20px;
+    color: #333;
+  }
+  
+  .btn-principal {
+    background-color: #5e35b1;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition:0.3s;
+  }
+  
+  .btn-principal:hover {
+    background-color: #4527a0;
+  }
+  
+  /* ===== CARROSSEL ===== */
+  .carousel {
+    display: flex;
+    justify-content: center;
+    margin: 40px 0;
+  }
+  
+  .carousel-container {
+    width: 85%;
+    max-width: 900px;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    position: relative;
+  }
+  
+  .slide {
+    display: none;
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: opacity 1s ease-in-out;
+  }
+  
+  .slide.active {
+    display: block;
+  }
+  
+  /* ===== SEÇÃO ADOÇÃO ===== */
+  .adocao {
+    text-align: center;
+    padding: 40px 20px 80px;
+  }
+  
+  .botoes {
+    margin-bottom: 30px;
+  }
+  
+  .btn-secundario {
+    background-color: transparent;
+    color: #5e35b1;
+    border: 2px solid #5e35b1;
+    padding: 12px 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    margin-left: 10px;
+  }
+  
+  .btn-secundario:hover {
+    background-color: #ede7f6;
+  }
+  
+  .adocao h2 {
+    color: #4a148c;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+  }
+  
+  .adocao p {
+    color: #444;
+    margin-bottom: 40px;
+  }
+  
+  /* ===== GRID DE ANIMAIS ===== */
+  .animais-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    width: 80%;
+    margin: 0 auto;
+  }
+  
+  .animais-grid img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  
+  .animais-grid img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+  
+  /* ===== CARDS DE ANIMAIS ===== */
+.animal-card {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .animal-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+  }
+  
+  .animal-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+  }
+  
+  .animal-card h3 {
+    color: #3f51b5;
+    font-size: 1.2rem;
+    margin-top: 10px;
+  }
+  
+  .animal-card p {
+    color: #555;
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+  }
+
+  /* ===== PÁGINA DE DETALHES DO ANIMAL ===== */
+.animal-detalhe {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 100px 20px;
+  }
+  
+  .animal-foto img {
+    width: 400px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+  
+  .animal-info {
+    max-width: 450px;
+  }
+  
+  .animal-info h1 {
+    color: #3f51b5;
+    margin-bottom: 10px;
+  }
+  
+  .animal-info p {
+    margin-bottom: 8px;
+    color: #444;
+  }
+  
+  

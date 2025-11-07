@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adote um Focinho</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- NAVBAR FIXA -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="logo.png" alt="Logo Adote um Focinho">
+      <span>Adote um Focinho</span>
+    </div>
+    <ul class="menu">
+      <li><a href="#quem-somos">quem somos</a></li>
+      <li><a href="#quero-adotar">quero adotar</a></li>
+      <li><a href="#parcerias">parcerias</a></li>
+      <li><a href="#blog">blog</a></li>
+    </ul>
+    <a href="#doe-e-ajude" class="btn-destaque">DOE E AJUDE</a>
+  </nav>
+
+  <!-- HEADER -->
+  <header class="hero">
+    <h1>Faça a diferença sem sair de casa!</h1>
+    <p>Se você também acha que todo animal merece amor, cuidado e um lar, doe ou adote agora e ajude a manter nosso trabalho!</p>
+    <a href="#doe-e-ajude" class="btn-principal">QUERO AJUDAR</a>
+  </header>
+
+  <!-- CARROSSEL -->
+  <section class="carousel">
+    <div class="carousel-container">
+      <img class="slide active" src="img1.png" alt="Animal 1">
+      <img class="slide" src="img2.jpg" alt="Animal 2">
+      <img class="slide" src="img3.webp" alt="Animal 3">
+    </div>
+  </section>
+
+  <!-- ADOÇÃO -->
+  <section class="adocao">
+    <div class="botoes">
+      <button class="btn-principal">Quero adotar</button>
+      <button class="btn-secundario">Quero divulgar um animal</button>
+    </div>
+
+    <h2>Encontre seu mais novo amigo aqui!</h2>
+    <p>Nosso site está cheio de doguinhos e gatinhos ansiosos por uma família. Vem ver!</p>
+
+    <div class="animais-grid">
+
+      <div class="animal-card">
+        <a href="animal.html?nome=Thor">
+          <img src="img4.avif" alt="Cachorro 1">
+        </a>
+        <h3>Thor</h3>
+        <p>3 anos • Alegre e brincalhão</p>
+      </div>
+    
+      <div class="animal-card">
+        <a href="animal.html?nome=Mel">
+          <img src="img7.jpg" alt="Gato 1">
+        </a>
+        <h3>Mel</h3>
+        <p>2 meses • Calma e amorosa</p>
+      </div>
+    
+      <div class="animal-card">
+        <a href="animal.html?nome=Catatau">
+          <img src="img5.jpg" alt="Cachorro 2">
+        </a>
+        <h3>Catatau</h3>
+        <p>2 anos • Cheio de energia, amoroso</p>
+      </div>
+    
+      <div class="animal-card">
+        <a href="animal.html?nome=Luna">
+          <img src="img8.jpg" alt="Gato 2">
+        </a>
+        <h3>Luna</h3>
+        <p>2 meses • Curiosa, tranquila</p>
+      </div>
+    
+    </div>
+    
+
+  <script>
+    let current = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function showNextSlide() {
+      slides[current].classList.remove('active');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('active');
+    }
+
+    setInterval(showNextSlide, 3500);
+  </script>
+
+</body>
+</html>
